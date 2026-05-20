@@ -19,12 +19,19 @@
     color:white;
     }
     
-    header a{
+header a{
     color:white;
     text-decoration:none;
     margin-left:20px;
     font-weight:500;
-    }
+}
+
+header a.active{
+    background:red;
+    padding:4px 12px;
+    border-radius:5px;
+    font-weight:bold;
+}
     
     /* HERO */
     .hero{

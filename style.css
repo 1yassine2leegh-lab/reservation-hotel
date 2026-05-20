@@ -20,6 +20,13 @@ header nav a {
     text-decoration: none;
 }
 
+header nav a.active {
+    background: red;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
 /* HERO */
 .hero {
     height: 70vh;
