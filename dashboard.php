@@ -9,7 +9,7 @@ if (!isset($_SESSION['user'])) {
 
 // Récupération des statistiques
 $nb_chambres = $conn->query("SELECT COUNT(*) as total FROM chambres")->fetch_assoc()['total'];
-$nb_clients = $conn->query("SELECT COUNT(*) as total FROM clients")->fetch_assoc()['total'];
+$nb_clients = $conn->query("SELECT COUNT(*) as total FROM users WHERE role='client'")->fetch_assoc()['total'];
 $nb_factures = $conn->query("SELECT COUNT(*) as total FROM factures")->fetch_assoc()['total'];
 $nb_reservations = $conn->query("SELECT COUNT(*) as total FROM reservations")->fetch_assoc()['total'];
 ?>

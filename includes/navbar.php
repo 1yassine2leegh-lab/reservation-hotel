@@ -18,7 +18,7 @@ $prefix = ($current_dir == 'admin') ? '../' : '';
         <?php if (isset($_SESSION['user'])): ?>
             <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['admin', 'personnel'])): ?>
                 <a href="<?php echo $prefix; ?>admin/clients.php">Clients</a>
-                <a href="<?php echo $prefix; ?>admin/personnel.php">Personnel</a>
+                <!-- <a href="<?php echo $prefix; ?>admin/personnel.php">Personnel</a> -->
                 <a href="<?php echo $prefix; ?>admin/reservations.php">Réservations</a>
                 <a href="<?php echo $prefix; ?>admin/factures.php">Factures</a>
                 <a href="<?php echo $prefix; ?>dashboard.php">Dashboard</a>

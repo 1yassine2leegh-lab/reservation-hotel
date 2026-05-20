@@ -12,13 +12,31 @@ if (isset($_POST['register'])) {
     $telephone = trim($_POST['telephone'] ?? '');
     $nationalite = trim($_POST['nationalite'] ?? '');
     $pass = md5($_POST['password']);
+    $photo = '';
+
+    // Traitement du upload de photo (optionnel)
+    if (!empty($_FILES['photo']['name'])) {
+        $allowed = array('jpg', 'jpeg', 'png', 'gif');
+        $filename = $_FILES['photo']['name'];
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        
+        if (in_array($ext, $allowed)) {
+            $new_filename = 'client_' . time() . '_' . uniqid() . '.' . $ext;
+            $upload_path = 'images/' . $new_filename;
+            
+            if (move_uploaded_file($_FILES['photo']['tmp_name'], $upload_path)) {
+                $photo = $new_filename;
+            }
+        }
+    }
 
     $userEsc = $conn->real_escape_string($user);
     $nameEsc = $conn->real_escape_string($name);
     $emailEsc = $conn->real_escape_string($email);
     $nationaliteEsc = $conn->real_escape_string($nationalite);
+    $photoEsc = $conn->real_escape_string($photo);
 
-    $sql = "INSERT INTO users (username, password, role, name, email, nationalite) VALUES ('$userEsc', '$pass', 'client', '$nameEsc', '$emailEsc', '$nationaliteEsc')";
+    $sql = "INSERT INTO users (username, password, role, name, email, nationalite, photo) VALUES ('$userEsc', '$pass', 'client', '$nameEsc', '$emailEsc', '$nationaliteEsc', '$photoEsc')";
     if ($conn->query($sql)) {
         ensureClientExists($conn, $name, $email, $telephone, $nationalite);
         $_SESSION['user'] = $user;
@@ -52,13 +70,14 @@ if (isset($_POST['register'])) {
     <div style="color:red; text-align:center; margin-bottom:15px;"><?php echo $error; ?></div>
 <?php endif; ?>
 
-<form method="POST" style="margin:auto;">
+<form method="POST" enctype="multipart/form-data" style="margin:auto;">
     <input name="name" placeholder="Nom complet" required><br>
     <input name="email" type="email" placeholder="Email" required><br>
     <input name="telephone" type="tel" placeholder="Téléphone" required><br>
     <input name="nationalite" placeholder="Nationalité" required><br>
     <input name="username" placeholder="Nom d'utilisateur" required><br>
     <input name="password" type="password" placeholder="Mot de passe" required><br>
+    <input name="photo" type="file" accept="image/*" placeholder="Photo de profil (optionnel)"><br>
     <button name="register" class="btn-add">S'inscrire</button>
 </form>
 
