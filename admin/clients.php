@@ -35,10 +35,15 @@ while($row = $result->fetch_assoc()){
 ?>
 
 <div class="admin-card">
-    <h3><?php echo $row['nom']; ?></h3>
+    <h3><?php echo htmlspecialchars($row['nom']); ?></h3>
 
-    <span class="badge badge-email">📧 <?php echo $row['email']; ?></span><br>
-    <span class="badge badge-phone">📞 <?php echo $row['telephone']; ?></span>
+    <span class="badge badge-email">📧 <?php echo htmlspecialchars($row['email']); ?></span><br>
+    <span class="badge badge-phone">📞 <?php echo htmlspecialchars($row['telephone']); ?></span><br>
+    <?php if(!empty($row['nationalite'])): ?>
+        <span class="badge badge-nationalite">🌍 <?php echo htmlspecialchars($row['nationalite']); ?></span>
+    <?php else: ?>
+        <span class="badge badge-nationalite" style="opacity: 0.6;">🌍 Non spécifiée</span>
+    <?php endif; ?>
 
     <div class="admin-actions">
         <a href="modifier_client.php?id=<?php echo $row['id']; ?>">

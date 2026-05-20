@@ -29,7 +29,15 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 <div class="admin-cards">
 
 <?php
-$sql = "SELECT f.*, c.nom 
+$sql = "SELECT f.*, c.nom, c.email,
+        (SELECT ch.image FROM reservations r
+         JOIN chambres ch ON r.chambre_id = ch.id
+         WHERE r.email = c.email
+         ORDER BY r.created_at DESC LIMIT 1) as chambre_image,
+        (SELECT ch.nom FROM reservations r
+         JOIN chambres ch ON r.chambre_id = ch.id
+         WHERE r.email = c.email
+         ORDER BY r.created_at DESC LIMIT 1) as chambre_nom
         FROM factures f
         JOIN clients c ON f.client_id = c.id";
 
@@ -43,7 +51,13 @@ while($row = $result->fetch_assoc()){
 ?>
 
 <div class="admin-card">
+    <?php if (!empty($row['chambre_image'])): ?>
+    <img src="../images/<?php echo htmlspecialchars($row['chambre_image']); ?>" alt="Chambre" style="width:100%; height:140px; object-fit:cover; border-radius:8px 8px 0 0; margin-bottom:10px;">
+    <?php endif; ?>
     <h3><?php echo "Facture N°: #" . str_pad($row['id'], 5, "0", STR_PAD_LEFT); ?></h3>
+    <?php if (!empty($row['chambre_nom'])): ?>
+    <span class="badge badge-poste">🛏️ <?php echo htmlspecialchars($row['chambre_nom']); ?></span><br>
+    <?php endif; ?>
     client : <span class="badge badge-money"><?php echo $row['nom']; ?> </span><br>
     montant : <span class="badge badge-money"><?php echo $row['montant']; ?> DH</span><br>
     date : <span class="badge badge-date"><?php echo $row['date_facture']; ?></span><br>

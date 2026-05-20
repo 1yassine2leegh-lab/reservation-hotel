@@ -28,6 +28,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
     <input type="text" name="nom" placeholder="Nom" required>
     <input type="email" name="email" placeholder="Email" required>
     <input type="text" name="tel" placeholder="Téléphone">
+    <input type="text" name="nationalite" placeholder="Nationalité" required>
     <button class="btn-add">Ajouter</button>
 </form>
 
@@ -35,8 +36,13 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 
 <?php
 if($_POST){
-    $conn->query("INSERT INTO clients (nom,email,telephone)
-                  VALUES ('$_POST[nom]','$_POST[email]','$_POST[tel]')");
+    $nomEsc = $conn->real_escape_string($_POST['nom']);
+    $emailEsc = $conn->real_escape_string($_POST['email']);
+    $telEsc = $conn->real_escape_string($_POST['tel']);
+    $nationaliteEsc = $conn->real_escape_string($_POST['nationalite']);
+    
+    $conn->query("INSERT INTO clients (nom, email, telephone, nationalite)
+                  VALUES ('$nomEsc', '$emailEsc', '$telEsc', '$nationaliteEsc')");
     header("Location: clients.php");
 }
 ?>

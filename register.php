@@ -10,15 +10,22 @@ if (isset($_POST['register'])) {
     $name = trim($_POST['name']);
     $email = trim($_POST['email']);
     $telephone = trim($_POST['telephone'] ?? '');
+    $nationalite = trim($_POST['nationalite'] ?? '');
     $pass = md5($_POST['password']);
 
-    $sql = "INSERT INTO users (username, password, role, name, email) VALUES ('$user', '$pass', 'client', '$name', '$email')";
+    $userEsc = $conn->real_escape_string($user);
+    $nameEsc = $conn->real_escape_string($name);
+    $emailEsc = $conn->real_escape_string($email);
+    $nationaliteEsc = $conn->real_escape_string($nationalite);
+
+    $sql = "INSERT INTO users (username, password, role, name, email, nationalite) VALUES ('$userEsc', '$pass', 'client', '$nameEsc', '$emailEsc', '$nationaliteEsc')";
     if ($conn->query($sql)) {
-        ensureClientExists($conn, $name, $email, $telephone);
+        ensureClientExists($conn, $name, $email, $telephone, $nationalite);
         $_SESSION['user'] = $user;
         $_SESSION['role'] = 'client';
         $_SESSION['name'] = $name;
         $_SESSION['email'] = $email;
+        $_SESSION['nationalite'] = $nationalite;
         header("Location: $redirectUrl");
         exit;
     } else {
@@ -49,6 +56,7 @@ if (isset($_POST['register'])) {
     <input name="name" placeholder="Nom complet" required><br>
     <input name="email" type="email" placeholder="Email" required><br>
     <input name="telephone" type="tel" placeholder="Téléphone" required><br>
+    <input name="nationalite" placeholder="Nationalité" required><br>
     <input name="username" placeholder="Nom d'utilisateur" required><br>
     <input name="password" type="password" placeholder="Mot de passe" required><br>
     <button name="register" class="btn-add">S'inscrire</button>

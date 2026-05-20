@@ -29,9 +29,10 @@ $data = $res->fetch_assoc();
 <h2 class="admin-title">Modifier le client</h2>
 
 <form method="POST">
-    <input type="text" name="nom" value="<?php echo $data['nom']; ?>">
-    <input type="email" name="email" value="<?php echo $data['email']; ?>">
-    <input type="text" name="tel" value="<?php echo $data['telephone']; ?>">
+    <input type="text" name="nom" value="<?php echo htmlspecialchars($data['nom']); ?>" required>
+    <input type="email" name="email" value="<?php echo htmlspecialchars($data['email']); ?>" required>
+    <input type="text" name="tel" value="<?php echo htmlspecialchars($data['telephone']); ?>">
+    <input type="text" name="nationalite" value="<?php echo htmlspecialchars($data['nationalite'] ?? ''); ?>" placeholder="Nationalité" required>
     <button class="btn">Modifier</button>
 </form>
 
@@ -39,10 +40,16 @@ $data = $res->fetch_assoc();
 
 <?php
 if($_POST){
+    $nomEsc = $conn->real_escape_string($_POST['nom']);
+    $emailEsc = $conn->real_escape_string($_POST['email']);
+    $telEsc = $conn->real_escape_string($_POST['tel']);
+    $nationaliteEsc = $conn->real_escape_string($_POST['nationalite']);
+
     $conn->query("UPDATE clients SET 
-        nom='$_POST[nom]',
-        email='$_POST[email]',
-        telephone='$_POST[tel]'
+        nom='$nomEsc',
+        email='$emailEsc',
+        telephone='$telEsc',
+        nationalite='$nationaliteEsc'
         WHERE id=$id");
         
     header("Location: clients.php");

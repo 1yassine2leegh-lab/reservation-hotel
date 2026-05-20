@@ -23,9 +23,10 @@ if (isset($_POST['login'])) {
         $_SESSION['role'] = $role;
         $_SESSION['name'] = !empty($row['name']) ? $row['name'] : $row['username'];
         $_SESSION['email'] = !empty($row['email']) ? $row['email'] : $row['username'];
+        $_SESSION['nationalite'] = !empty($row['nationalite']) ? $row['nationalite'] : '';
 
         if ($role === 'client') {
-            ensureClientExists($conn, $_SESSION['name'], $_SESSION['email']);
+            ensureClientExists($conn, $_SESSION['name'], $_SESSION['email'], '', $_SESSION['nationalite']);
             header("Location: $redirectUrl");
         } else {
             header("Location: dashboard.php");

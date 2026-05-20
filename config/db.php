@@ -11,7 +11,8 @@ function ensureUsersSchema($conn) {
     $columns = [
         'role' => "ALTER TABLE users ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'client'",
         'email' => "ALTER TABLE users ADD COLUMN email VARCHAR(100) NULL",
-        'name' => "ALTER TABLE users ADD COLUMN name VARCHAR(100) NULL"
+        'name' => "ALTER TABLE users ADD COLUMN name VARCHAR(100) NULL",
+        'nationalite' => "ALTER TABLE users ADD COLUMN nationalite VARCHAR(100) NULL"
     ];
 
     foreach ($columns as $column => $alterQuery) {
@@ -22,7 +23,17 @@ function ensureUsersSchema($conn) {
     }
 }
 
-function ensureClientExists($conn, $name, $email, $telephone = '') {
+function ensureClientsSchema($conn) {
+    $tables = $conn->query("SHOW TABLES LIKE 'clients'");
+    if ($tables && $tables->num_rows > 0) {
+        $result = $conn->query("SHOW COLUMNS FROM clients LIKE 'nationalite'");
+        if ($result && $result->num_rows === 0) {
+            $conn->query("ALTER TABLE clients ADD COLUMN nationalite VARCHAR(100) NULL");
+        }
+    }
+}
+
+function ensureClientExists($conn, $name, $email, $telephone = '', $nationalite = '') {
     if (empty($email)) {
         return;
     }
@@ -37,11 +48,24 @@ function ensureClientExists($conn, $name, $email, $telephone = '') {
     if ($check && $check->num_rows === 0) {
         $nameEsc = $conn->real_escape_string($name);
         $telephoneEsc = $conn->real_escape_string($telephone);
-        $conn->query("INSERT INTO clients (nom, email, telephone) VALUES ('$nameEsc', '$emailEsc', '$telephoneEsc')");
+        $nationaliteEsc = $conn->real_escape_string($nationalite);
+        $conn->query("INSERT INTO clients (nom, email, telephone, nationalite) VALUES ('$nameEsc', '$emailEsc', '$telephoneEsc', '$nationaliteEsc')");
+    }
+}
+
+function ensureReservationsSchema($conn) {
+    $tables = $conn->query("SHOW TABLES LIKE 'reservations'");
+    if ($tables && $tables->num_rows > 0) {
+        $result = $conn->query("SHOW COLUMNS FROM reservations LIKE 'nombre_personnes'");
+        if ($result && $result->num_rows === 0) {
+            $conn->query("ALTER TABLE reservations ADD COLUMN nombre_personnes INT NOT NULL DEFAULT 1");
+        }
     }
 }
 
 if ($conn->query("SHOW TABLES LIKE 'users'")->num_rows > 0) {
     ensureUsersSchema($conn);
 }
+ensureClientsSchema($conn);
+ensureReservationsSchema($conn);
 ?>

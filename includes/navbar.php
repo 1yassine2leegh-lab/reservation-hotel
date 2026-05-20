@@ -28,8 +28,8 @@ $prefix = ($current_dir == 'admin') ? '../' : '';
             <a href="<?php echo $prefix; ?>logout.php" style="color:#ff4d4d;">Déconnexion</a>
         <?php else: ?>
             <a href="<?php echo $prefix; ?>login.php">Connexion</a>
-            <a href="<?php echo $prefix; ?>register.php">Inscription client</a>
-            <a href="<?php echo $prefix; ?>register_admin.php">Inscription admin</a>
+            <a href="<?php echo $prefix; ?>register.php">Inscription</a>
+            <!-- <a href="<?php echo $prefix; ?>register_admin.php">Inscription admin</a> -->
         <?php endif; ?>
     </nav>
 </header>
