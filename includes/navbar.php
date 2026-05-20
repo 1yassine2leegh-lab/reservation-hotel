@@ -13,22 +13,22 @@ $prefix = ($current_dir == 'admin') ? '../' : '';
 <header>
     <div class="logo">HotelBooking</div>
     <nav>
-        <a href="<?php echo $prefix; ?>index.php" class="<?= $current_page === 'index.php' ? 'active' : '' ?>">Accueil</a>
-        <a href="<?php echo $prefix; ?>chambres.php" class="<?= $current_page === 'chambres.php' ? 'active' : '' ?>">Chambres</a>
+        <a href="<?php echo $prefix; ?>index.php" style="<?= $current_page === 'index.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Accueil</a>
+        <a href="<?php echo $prefix; ?>chambres.php" style="<?= $current_page === 'chambres.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Chambres</a>
         
         <?php if (isset($_SESSION['user'])): ?>
             <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['admin', 'personnel'])): ?>
-                <a href="<?php echo $prefix; ?>admin/clients.php" class="<?= $current_page === 'clients.php' ? 'active' : '' ?>">Clients</a>
-                <a href="<?php echo $prefix; ?>admin/reservations.php" class="<?= $current_page === 'reservations.php' ? 'active' : '' ?>">Réservations</a>
-                <a href="<?php echo $prefix; ?>admin/factures.php" class="<?= $current_page === 'factures.php' ? 'active' : '' ?>">Factures</a>
-                <a href="<?php echo $prefix; ?>dashboard.php" class="<?= $current_page === 'dashboard.php' ? 'active' : '' ?>">Dashboard</a>
+                <a href="<?php echo $prefix; ?>admin/clients.php" style="<?= $current_page === 'clients.php' ? 'font-size: 13px; font-weight: bold;' : '' ?>">Clients</a>
+                <a href="<?php echo $prefix; ?>admin/reservations.php" style="<?= $current_page === 'reservations.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Réservations</a>
+                <a href="<?php echo $prefix; ?>admin/factures.php" style="<?= $current_page === 'factures.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Factures</a>
+                <a href="<?php echo $prefix; ?>dashboard.php" style="<?= $current_page === 'dashboard.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Dashboard</a>
             <?php elseif (isset($_SESSION['role']) && $_SESSION['role'] === 'client'): ?>
-                <a href="<?php echo $prefix; ?>mes_factures.php" class="<?= $current_page === 'mes_factures.php' ? 'active' : '' ?>">Mes factures</a>
+                <a href="<?php echo $prefix; ?>mes_factures.php" style="<?= $current_page === 'mes_factures.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Mes factures</a>
             <?php endif; ?>
             <a href="<?php echo $prefix; ?>logout.php" style="color:#ff4d4d;">Déconnexion</a>
         <?php else: ?>
-            <a href="<?php echo $prefix; ?>login.php" class="<?= $current_page === 'login.php' ? 'active' : '' ?>">Connexion</a>
-            <a href="<?php echo $prefix; ?>register.php" class="<?= $current_page === 'register.php' ? 'active' : '' ?>">Inscription</a>
+            <a href="<?php echo $prefix; ?>login.php" style="<?= $current_page === 'login.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Connexion</a>
+            <a href="<?php echo $prefix; ?>register.php" style="<?= $current_page === 'register.php' ? 'font-size: 13px; font-weight: bold' : '' ?>">Inscription</a>
         <?php endif; ?>
     </nav>
 </header>

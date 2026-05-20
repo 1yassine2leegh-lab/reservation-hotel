@@ -26,11 +26,12 @@ header a{
     font-weight:500;
 }
 
-header a.active{
-    background:red;
-    padding:4px 12px;
-    border-radius:5px;
-    font-weight:bold;
+header nav a.active{
+    background:#0071c2 !important;
+    padding:4px 12px !important;
+    border-radius:5px !important;
+    font-weight:bold !important;
+    text-decoration:none !important;
 }
     
     /* HERO */
@@ -289,13 +290,11 @@ header a.active{
 }
 
 .badge-email {
-    background: #e3f2fd;
-    color: #0071c2;
+
 }
 
 .badge-phone {
-    background: #e8f5e9;
-    color: #28a745;
+
 }
 
 .badge-money {
