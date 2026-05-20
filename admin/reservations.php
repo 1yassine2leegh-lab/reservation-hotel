@@ -108,7 +108,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
         }
 
         .res-room-name {
-            font-size: 2rem;
+            font-size: 1rem;
             font-weight: 700;
             color: #1a1a2e;
             margin-bottom: 2px;

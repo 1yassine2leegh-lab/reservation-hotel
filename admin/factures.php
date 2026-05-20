@@ -53,10 +53,11 @@ while($row = $result->fetch_assoc()){
 <div class="admin-card">
     <?php if (!empty($row['chambre_image'])): ?>
     <img src="../images/<?php echo htmlspecialchars($row['chambre_image']); ?>" alt="Chambre" style="width:100%; height:140px; object-fit:cover; border-radius:8px 8px 0 0; margin-bottom:10px;">
+    <span class="badge badge-poste"><?php echo htmlspecialchars($row['chambre_nom']); ?></span>
     <?php endif; ?>
     <h3><?php echo "Facture N°: #" . str_pad($row['id'], 5, "0", STR_PAD_LEFT); ?></h3>
     <?php if (!empty($row['chambre_nom'])): ?>
-    <span class="badge badge-poste">🛏️ <?php echo htmlspecialchars($row['chambre_nom']); ?></span><br>
+    <br>
     <?php endif; ?>
     client : <span class="badge badge-money"><?php echo $row['nom']; ?> </span><br>
     montant : <span class="badge badge-money"><?php echo $row['montant']; ?> DH</span><br>
