@@ -22,11 +22,11 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 
 <div class="admin-container">
 
-<h2 class="admin-title">Gestion des factures</h2>
+<h2 style="text-align:center;" class="admin-title">Gestion des factures</h2>
 
 <a href="ajouter_facture.php" class="btn-add">+ Ajouter facture</a>
 
-<div style="display:flex; flex-wrap: wrap;    justify-content: space-around;
+<div style="display:flex; flex-wrap: wrap;
     gap: 10px; padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:20px;">
 
 <?php

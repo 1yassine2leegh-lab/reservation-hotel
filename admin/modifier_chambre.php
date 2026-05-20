@@ -45,7 +45,7 @@ $referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '../cham
 
 <div class="admin-container">
 
-<h2 class="admin-title">Modifier la chambre</h2>
+<h2 style="text-align:center;" class="admin-title">Modifier la chambre</h2>
 
 <form method="POST" enctype="multipart/form-data">
     <input type="hidden" name="redirect" value="<?php echo $referer; ?>">

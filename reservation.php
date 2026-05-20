@@ -37,9 +37,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             VALUES ('$clientName', '$clientEmail', '$arrivee', '$depart', '$chambre_id', '$nb_personnes', 'En attente')";
 
     if ($conn->query($sql)) {
-        $message = "<h3 style='color:#f39c12;'>Réservation enregistrée ⏳ (En attente de confirmation)</h3>";
+        $message = "<h3 style='color:#f39c12; text-align:center;'>Réservation enregistrée ⏳ (En attente de confirmation)</h3>";
     } else {
-        $message = "<h3 style='color:red;'>Erreur lors de la réservation.</h3>";
+        $message = "<h3 style='color:red; text-align:center;'>Erreur lors de la réservation.</h3>";
     }
 }
 ?>
@@ -65,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php else: ?>
         <input type="text" name="nationalite" placeholder="Nationalité" required>
         <?php endif; ?>
-        <input type="number" name="nombre_personnes" placeholder="Nombre de personnes" min="1" value="1" required>
+        <input type="number" name="nombre_personnes" placeholder="Nombre de personnes" min="1" required>
         <input type="date" name="arrivee" required>
         <input type="date" name="depart" required>
 

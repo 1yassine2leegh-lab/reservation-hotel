@@ -54,7 +54,7 @@ if($_POST){
 
 <div class="admin-container">
 
-<h2 class="admin-title">Ajouter une facture</h2>
+<h2 style="text-align:center;" class="admin-title">Ajouter une facture</h2>
 
 <form method="POST">
     Client:

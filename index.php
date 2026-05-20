@@ -24,7 +24,7 @@ include("config/db.php");
 </section>
 
 <section class="rooms">
-    <h2>Chambres populaires</h2>
+    <h2 style="text-align:center;">Chambres populaires</h2>
     <div class="cards">
 
 <?php

@@ -39,7 +39,7 @@ if($_POST){
 
 <div class="admin-container">
 
-<h2 class="admin-title">Ajouter une chambre</h2>
+<h2  style="text-align:center;" class="admin-title">Ajouter une chambre</h2>
 
 <form method="POST" enctype="multipart/form-data">
     <input type="text" name="nom" placeholder="Nom de la chambre" required>

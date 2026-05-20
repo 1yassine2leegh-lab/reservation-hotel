@@ -16,7 +16,7 @@ include("config/db.php");
 <?php include("includes/navbar.php"); ?>
 
 <section class="rooms">
-    <h2>Nos chambres</h2>
+    <h2 style="text-align:center;">Nos chambres</h2>
 
     <div style="display:flex; justify-content:center; gap:15px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
         <!-- Barre de recherche -->

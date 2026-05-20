@@ -26,7 +26,7 @@ $nb_reservations = $conn->query("SELECT COUNT(*) as total FROM reservations")->f
 
 <div class="admin-container">
 
-<h2 class="admin-title">Dashboard</h2>
+<h2 style="text-align:center;" class="admin-title">Dashboard</h2>
 <p style="margin-bottom:20px;">Bienvenue, <strong><?php echo $_SESSION['name']; ?></strong> (<?php echo $_SESSION['role']; ?>)</p>
 
 <div class="admin-cards">

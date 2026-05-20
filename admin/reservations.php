@@ -115,7 +115,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
         }
 
         .res-client-name {
-            font-size: 1.5rem;
+            font-size: 17px;
             font-weight: 600;
             color: white;
             background-color: #34aa52ff;
@@ -207,7 +207,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 
 <div class="admin-container">
 
-<h2 class="admin-title">Gestion des réservations</h2>
+<h2 style="text-align:center;" class="admin-title">Gestion des réservations</h2>
 
 <div class="res-grid">
 

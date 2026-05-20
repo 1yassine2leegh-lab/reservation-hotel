@@ -26,7 +26,7 @@ $data = $res->fetch_assoc();
 
 <div class="admin-container">
 
-<h2 class="admin-title">Modifier le client</h2>
+<h2 style="text-align:center;" class="admin-title">Modifier le client</h2>
 
 <form method="POST">
     <input type="text" name="nom" value="<?php echo htmlspecialchars($data['nom']); ?>" required>

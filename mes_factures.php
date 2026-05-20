@@ -44,7 +44,7 @@ $result = $conn->query($sql);
 <?php include("includes/navbar.php"); ?>
 
 <div class="admin-container">
-    <h2 class="admin-title">Mes factures</h2>
+    <h2 style="text-align:center;" class="admin-title">Mes factures</h2>
 
     <?php if ($result && $result->num_rows > 0): ?>
         <div class="admin-cards">

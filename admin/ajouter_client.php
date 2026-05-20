@@ -22,7 +22,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 
 <div class="admin-container">
 
-<h2 class="admin-title">Ajouter un client</h2>
+<h2 style="text-align:center;" class="admin-title">Ajouter un client</h2>
 
 <form method="POST">
     <input type="text" name="nom" placeholder="Nom" required>

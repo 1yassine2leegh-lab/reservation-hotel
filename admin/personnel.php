@@ -22,7 +22,7 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
 
 <div class="admin-container">
 
-<h2 class="admin-title">Gestion du personnel</h2>
+<h2 style="text-align:center;" class="admin-title">Gestion du personnel</h2>
 
 <a href="ajouter_personnel.php" class="btn-add">+ Ajouter personnel</a>
 

@@ -22,7 +22,7 @@ if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personn
 
 <div class="admin-container">
 
-<h2 class="admin-title">Gestion des clients</h2>
+<h2 style="text-align:center;"  class="admin-title">Gestion des clients</h2>
 
 <!-- <a href="ajouter_client.php" class="btn-add">+ Ajouter client</a> -->
 
@@ -53,12 +53,12 @@ while($row = $result->fetch_assoc()){
     <?php endif; ?>
     <h3><?php echo htmlspecialchars($row['name'] ?: $row['username']); ?></h3>
 
-    <span class="badge badge-email">📧 <?php echo htmlspecialchars($row['email']); ?></span><br>
-    <span class="badge badge-phone">📞 <?php echo htmlspecialchars($row['telephone'] ?? 'Non renseigné'); ?></span><br>
+    <span class="badge badge-email">Email : <?php echo htmlspecialchars($row['email']); ?></span><br>
+    <span class="badge badge-phone">Tel : <?php echo htmlspecialchars($row['telephone'] ?? 'Non renseigné'); ?></span><br>
     <?php if(!empty($row['nationalite'])): ?>
-        <span class="badge badge-nationalite">🌍 <?php echo htmlspecialchars($row['nationalite']); ?></span>
+        <span class="badge badge-nationalite">Nationalité : <?php echo htmlspecialchars($row['nationalite']); ?></span>
     <?php else: ?>
-        <span class="badge badge-nationalite" style="opacity: 0.6;">🌍 Non spécifiée</span>
+        <span class="badge badge-nationalite" style="opacity: 0.6;">Nationalité : Non spécifiée</span>
     <?php endif; ?>
 
     <div class="admin-actions">

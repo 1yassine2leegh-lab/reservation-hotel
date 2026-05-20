@@ -30,7 +30,7 @@ if($_POST){
 
 <div class="admin-container">
 
-<h2 class="admin-title">Ajouter un personnel</h2>
+<h2 style="text-align:center;" class="admin-title">Ajouter un personnel</h2>
 
 <form method="POST">
     <input type="text" name="nom" placeholder="Nom complet" required>
