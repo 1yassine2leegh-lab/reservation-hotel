@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     date_arrivee DATE NOT NULL,
     date_depart DATE NOT NULL,
     chambre_id INT NOT NULL,
-    statut VARCHAR(20) DEFAULT 'Confirmée',
+    statut VARCHAR(20) DEFAULT 'En attente',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (chambre_id) REFERENCES chambres(id)
 );

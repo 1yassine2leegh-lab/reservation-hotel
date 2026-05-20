@@ -8,23 +8,16 @@ if (isset($_POST['register'])) {
     $email = trim($_POST['email']);
     $pass = md5($_POST['password']);
 
-    $check = $conn->query("SELECT * FROM users WHERE username='$user' OR email='$email'");
-    if ($check->num_rows > 0) {
-        $_SESSION['warning'] = 'Un compte existe peut-être déjà. Tentez de vous connecter.';
-        header("Location: login.php");
+    $sql = "INSERT INTO users (username, password, role, name, email) VALUES ('$user', '$pass', 'admin', '$name', '$email')";
+    if ($conn->query($sql)) {
+        $_SESSION['user'] = $user;
+        $_SESSION['role'] = 'admin';
+        $_SESSION['name'] = $name;
+        $_SESSION['email'] = $email;
+        header("Location: dashboard.php");
         exit;
     } else {
-        $sql = "INSERT INTO users (username, password, role, name, email) VALUES ('$user', '$pass', 'admin', '$name', '$email')";
-        if ($conn->query($sql)) {
-            $_SESSION['user'] = $user;
-            $_SESSION['role'] = 'admin';
-            $_SESSION['name'] = $name;
-            $_SESSION['email'] = $email;
-            header("Location: dashboard.php");
-            exit;
-        } else {
-            $error = "Erreur lors de l'inscription admin.";
-        }
+        $error = "Erreur lors de l'inscription admin.";
     }
 }
 ?>

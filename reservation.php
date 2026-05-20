@@ -20,11 +20,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $depart = $_POST['depart'];
     $chambre_id = (int)$_POST['chambre_id'];
 
-    $sql = "INSERT INTO reservations (nom_client, email, date_arrivee, date_depart, chambre_id)
-            VALUES ('$clientName', '$clientEmail', '$arrivee', '$depart', '$chambre_id')";
+    $sql = "INSERT INTO reservations (nom_client, email, date_arrivee, date_depart, chambre_id, statut)
+            VALUES ('$clientName', '$clientEmail', '$arrivee', '$depart', '$chambre_id', 'En attente')";
 
     if ($conn->query($sql)) {
-        $message = "<h3>Réservation confirmée ✅</h3>";
+        $message = "<h3 style='color:#f39c12;'>Réservation enregistrée ⏳ (En attente de confirmation)</h3>";
     } else {
         $message = "<h3 style='color:red;'>Erreur lors de la réservation.</h3>";
     }
@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <input type="hidden" name="chambre_id" value="<?php echo $roomId; ?>">
 
-        <button type="submit">Confirmer</button>
+        <button type="submit">Demande de réservation</button>
     </form>
 </div>
 

@@ -24,7 +24,7 @@ include("config/db.php");
             <input type="text" name="search" placeholder="Rechercher une chambre">
             <button>Rechercher</button>
         </form>
-        <?php if(isset($_SESSION['user'])): ?>
+        <?php if(isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
             <a href="admin/ajouter_chambre.php" class="btn-add">+ Ajouter chambre</a>
         <?php endif; ?>
     </div>
@@ -53,7 +53,7 @@ while($row = $result->fetch_assoc()){
                 <button>Réserver</button>
             </a>
 
-            <?php if(isset($_SESSION['user'])): ?>
+            <?php if(isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
             <div class="admin-actions" style="margin-top:10px;">
                 <a href="admin/modifier_chambre.php?id=<?php echo $row['id']; ?>">
                     <button class="btn btn-edit">Modifier</button>

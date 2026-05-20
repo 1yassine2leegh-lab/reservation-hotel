@@ -1,6 +1,14 @@
 <?php
-// Lists and manages all hotel reservations (Admin)
-include("../config/db.php"); ?>
+// Lists and manages all hotel reservations (Admin/Personnel)
+session_start();
+include("../config/db.php");
+
+// Security check: Only admin and personnel allowed
+if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personnel'])) {
+    header("Location: ../login.php");
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html>
@@ -30,14 +38,19 @@ while($row = $result->fetch_assoc()){
 ?>
 
 <div class="admin-card">
-    <h3><?php echo $row['nom_client']; ?></h3>
+    <h3><?php echo htmlspecialchars($row['nom_client']); ?></h3>
 
-    <span class="badge badge-email">📧 <?php echo $row['email']; ?></span><br>
-    <span class="badge badge-poste">🛏️ <?php echo $row['chambre_nom']; ?></span><br>
+    <span class="badge badge-email">📧 <?php echo htmlspecialchars($row['email']); ?></span><br>
+    <span class="badge badge-poste">🛏️ <?php echo htmlspecialchars($row['chambre_nom']); ?></span><br>
     <span class="badge badge-date">📅 Du <?php echo $row['date_arrivee']; ?> au <?php echo $row['date_depart']; ?></span><br>
-    <span class="badge badge-paid">📋 <?php echo $row['statut']; ?></span>
+    <span class="badge <?php echo ($row['statut'] === 'Confirmée' ? 'badge-paid' : 'badge-pending'); ?>">📋 <?php echo htmlspecialchars($row['statut']); ?></span>
 
     <div class="admin-actions">
+        <?php if ($row['statut'] === 'En attente'): ?>
+        <a href="confirmer_reservation.php?id=<?php echo $row['id']; ?>">
+            <button class="btn btn-add" style="margin-right: 5px;">Confirmer</button>
+        </a>
+        <?php endif; ?>
         <a href="supprimer_reservation.php?id=<?php echo $row['id']; ?>">
             <button class="btn btn-delete">Annuler / Supprimer</button>
         </a>

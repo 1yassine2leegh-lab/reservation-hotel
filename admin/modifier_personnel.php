@@ -1,6 +1,13 @@
 <?php
 // Modifies details of an existing staff member (Admin)
+session_start();
 include("../config/db.php");
+
+// Security check: Only admin allowed
+if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
+    header("Location: ../login.php");
+    exit;
+}
 
 $id = $_GET['id'];
 $res = $conn->query("SELECT * FROM personnel WHERE id=$id");

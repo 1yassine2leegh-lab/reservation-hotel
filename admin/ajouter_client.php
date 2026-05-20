@@ -1,6 +1,14 @@
 <?php
-// Adds a new client to the database (Admin)
-include("../config/db.php"); ?>
+// Adds a new client to the database (Admin/Personnel)
+session_start();
+include("../config/db.php");
+
+// Security check: Only admin and personnel allowed
+if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personnel'])) {
+    header("Location: ../login.php");
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html>

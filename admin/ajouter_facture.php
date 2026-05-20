@@ -1,6 +1,13 @@
 <?php
-// Adds a new invoice to the database (Admin)
+// Adds a new invoice to the database (Admin/Personnel)
+session_start();
 include("../config/db.php");
+
+// Security check: Only admin and personnel allowed
+if (!isset($_SESSION['user']) || !in_array($_SESSION['role'], ['admin', 'personnel'])) {
+    header("Location: ../login.php");
+    exit;
+}
 
 if($_POST){
     $conn->query("INSERT INTO factures (client_id, montant, date_facture, statut)

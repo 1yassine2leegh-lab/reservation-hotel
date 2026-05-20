@@ -1,6 +1,13 @@
 <?php
 // Adds a new staff member to the database (Admin)
+session_start();
 include("../config/db.php");
+
+// Security check: Only admin allowed
+if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
+    header("Location: ../login.php");
+    exit;
+}
 
 if($_POST){
     $password = md5($_POST['password']);

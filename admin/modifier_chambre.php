@@ -1,6 +1,13 @@
 <?php
 // Modifies details of an existing room (Admin)
+session_start();
 include("../config/db.php");
+
+// Security check: Only admin allowed
+if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
+    header("Location: ../login.php");
+    exit;
+}
 
 $id = $_GET['id'];
 $data = $conn->query("SELECT * FROM chambres WHERE id=$id")->fetch_assoc();

@@ -1,6 +1,14 @@
 <?php
 // Lists and manages all hotel staff members (Admin)
-include("../config/db.php"); ?>
+session_start();
+include("../config/db.php");
+
+// Security check: Only admin allowed
+if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
+    header("Location: ../login.php");
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html>

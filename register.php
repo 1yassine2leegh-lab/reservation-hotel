@@ -12,25 +12,17 @@ if (isset($_POST['register'])) {
     $telephone = trim($_POST['telephone'] ?? '');
     $pass = md5($_POST['password']);
 
-    // On vérifie si l'utilisateur existe déjà
-    $check = $conn->query("SELECT * FROM users WHERE username='$user' OR email='$email'");
-    if ($check->num_rows > 0) {
-        $_SESSION['warning'] = 'Un compte existe peut-être déjà. Tentez de vous connecter.';
-        header("Location: login.php");
+    $sql = "INSERT INTO users (username, password, role, name, email) VALUES ('$user', '$pass', 'client', '$name', '$email')";
+    if ($conn->query($sql)) {
+        ensureClientExists($conn, $name, $email, $telephone);
+        $_SESSION['user'] = $user;
+        $_SESSION['role'] = 'client';
+        $_SESSION['name'] = $name;
+        $_SESSION['email'] = $email;
+        header("Location: $redirectUrl");
         exit;
     } else {
-        $sql = "INSERT INTO users (username, password, role, name, email) VALUES ('$user', '$pass', 'client', '$name', '$email')";
-        if ($conn->query($sql)) {
-            ensureClientExists($conn, $name, $email, $telephone);
-            $_SESSION['user'] = $user;
-            $_SESSION['role'] = 'client';
-            $_SESSION['name'] = $name;
-            $_SESSION['email'] = $email;
-            header("Location: $redirectUrl");
-            exit;
-        } else {
-            $error = "Erreur lors de l'inscription.";
-        }
+        $error = "Erreur lors de l'inscription.";
     }
 }
 ?>
