@@ -1,0 +1,61 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400">
+  <defs>
+    <style>
+      .bg{fill:#fff}.title{font:700 52px Arial;fill:#000}.sub{font:400 30px Arial;fill:#000}.class{fill:#fff;stroke:#000;stroke-width:4}.name{font:700 32px Arial;fill:#000}.attr{font:600 25px Consolas,monospace;fill:#000}.method{font:600 25px Consolas,monospace;fill:#000}.line{stroke:#000;stroke-width:4}.assoc{stroke:#000;stroke-width:3.5;fill:none;marker-end:url(#arrow)}.inherit{stroke:#000;stroke-width:3.5;fill:none;marker-end:url(#tri)}.label{font:700 24px Arial;fill:#000}.mult{font:700 22px Arial;fill:#000}.note{fill:#fff;stroke:#000;stroke-width:3}.noteText{font:600 25px Arial;fill:#000}
+    </style>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M2,2 L14,8 L2,14 Z" fill="#000"/></marker>
+    <marker id="tri" markerWidth="20" markerHeight="18" refX="18" refY="9" orient="auto"><path d="M2,2 L18,9 L2,16 Z" fill="#fff" stroke="#000" stroke-width="3"/></marker>
+  </defs>
+  <rect class="bg" width="2200" height="1400"/>
+  <text x="1100" y="65" text-anchor="middle" class="title">Diagramme de classes</text>
+  <text x="1100" y="110" text-anchor="middle" class="sub">Modele metier du projet Hotel Reservation</text>
+
+  <g transform="translate(80 160)">
+    <rect width="470" height="390" rx="10" class="class"/>
+    <text x="235" y="45" text-anchor="middle" class="name">Utilisateur</text><line x1="0" y1="70" x2="470" y2="70" class="line"/>
+    <text x="25" y="110" class="attr">+ id : int</text><text x="25" y="145" class="attr">+ username : string</text><text x="25" y="180" class="attr">+ password : string</text><text x="25" y="215" class="attr">+ role : string</text><text x="25" y="250" class="attr">+ name : string</text><text x="25" y="285" class="attr">+ email : string</text><text x="25" y="320" class="attr">+ nationalite : string</text><text x="25" y="355" class="attr">+ photo : string</text>
+  </g>
+  <g transform="translate(80 690)">
+    <rect width="470" height="220" rx="10" class="class"/>
+    <text x="235" y="45" text-anchor="middle" class="name">Client</text><line x1="0" y1="70" x2="470" y2="70" class="line"/>
+    <text x="25" y="115" class="attr">+ telephone : string</text><text x="25" y="155" class="method">+ demanderReservation()</text><text x="25" y="195" class="method">+ consulterFactures()</text>
+  </g>
+  <g transform="translate(680 160)">
+    <rect width="500" height="250" rx="10" class="class"/>
+    <text x="250" y="45" text-anchor="middle" class="name">Administrateur</text><line x1="0" y1="70" x2="500" y2="70" class="line"/>
+    <text x="25" y="115" class="method">+ gererChambres()</text><text x="25" y="155" class="method">+ gererPersonnel()</text><text x="25" y="195" class="method">+ gererReservations()</text><text x="25" y="235" class="method">+ gererFactures()</text>
+  </g>
+  <g transform="translate(680 560)">
+    <rect width="500" height="330" rx="10" class="class"/>
+    <text x="250" y="45" text-anchor="middle" class="name">Personnel</text><line x1="0" y1="70" x2="500" y2="70" class="line"/>
+    <text x="25" y="115" class="attr">+ id : int</text><text x="25" y="155" class="attr">+ nom : string</text><text x="25" y="195" class="attr">+ poste : string</text><text x="25" y="235" class="attr">+ telephone : string</text><text x="25" y="275" class="attr">+ salaire : decimal</text><text x="25" y="315" class="method">+ confirmerReservation()</text>
+  </g>
+  <g transform="translate(1320 160)">
+    <rect width="470" height="290" rx="10" class="class"/>
+    <text x="235" y="45" text-anchor="middle" class="name">Chambre</text><line x1="0" y1="70" x2="470" y2="70" class="line"/>
+    <text x="25" y="115" class="attr">+ id : int</text><text x="25" y="155" class="attr">+ nom : string</text><text x="25" y="195" class="attr">+ prix : decimal</text><text x="25" y="235" class="attr">+ description : string</text><text x="25" y="275" class="attr">+ image : string</text>
+  </g>
+  <g transform="translate(1320 590)">
+    <rect width="520" height="390" rx="10" class="class"/>
+    <text x="260" y="45" text-anchor="middle" class="name">Reservation</text><line x1="0" y1="70" x2="520" y2="70" class="line"/>
+    <text x="25" y="115" class="attr">+ id : int</text><text x="25" y="155" class="attr">+ nom_client : string</text><text x="25" y="195" class="attr">+ email : string</text><text x="25" y="235" class="attr">+ date_arrivee : date</text><text x="25" y="275" class="attr">+ date_depart : date</text><text x="25" y="315" class="attr">+ statut : string</text><text x="25" y="360" class="method">+ confirmer() / annuler()</text>
+  </g>
+  <g transform="translate(1320 1110)">
+    <rect width="520" height="210" rx="10" class="class"/>
+    <text x="260" y="45" text-anchor="middle" class="name">Facture</text><line x1="0" y1="70" x2="520" y2="70" class="line"/>
+    <text x="25" y="115" class="attr">+ id : int</text><text x="25" y="155" class="attr">+ montant : decimal</text><text x="25" y="195" class="attr">+ statut : string</text>
+  </g>
+
+  <path d="M315 690 V550" class="inherit"/><text x="340" y="625" class="label">role client</text>
+  <path d="M680 285 H550" class="inherit"/><text x="565" y="270" class="label">role admin</text>
+  <path d="M680 725 C560 660 520 500 550 360" class="inherit"/><text x="570" y="540" class="label">personnel</text>
+  <path d="M550 800 H1320" class="assoc"/><text x="900" y="780" class="label">effectue</text><text x="580" y="785" class="mult">1</text><text x="1280" y="785" class="mult">0..*</text>
+  <path d="M1580 590 V450" class="assoc"/><text x="1605" y="530" class="label">concerne</text><text x="1605" y="575" class="mult">0..*</text><text x="1605" y="475" class="mult">1</text>
+  <path d="M1580 980 V1110" class="assoc"/><text x="1605" y="1055" class="label">genere</text><text x="1605" y="1005" class="mult">1</text><text x="1605" y="1095" class="mult">0..1</text>
+  <path d="M1180 725 H1320" class="assoc"/><text x="1210" y="705" class="label">traite</text>
+  <path d="M1180 285 H1320" class="assoc"/><text x="1210" y="265" class="label">gere</text>
+
+  <rect x="80" y="1080" width="850" height="110" rx="10" class="note"/>
+  <text x="505" y="1123" text-anchor="middle" class="noteText">Le code PHP est procedural.</text>
+  <text x="505" y="1165" text-anchor="middle" class="noteText">Ce diagramme represente les tables MySQL et le modele metier.</text>
+</svg>

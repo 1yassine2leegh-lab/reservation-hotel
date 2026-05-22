@@ -1,0 +1,48 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <style>
+      .bg{fill:#fff}.title{font:700 52px Arial;fill:#000}.sub{font:400 30px Arial;fill:#000}.system{fill:#fff;stroke:#000;stroke-width:4}.actor{stroke:#000;stroke-width:4;fill:none}.actorText{font:700 32px Arial;fill:#000}.uc{fill:#fff;stroke:#000;stroke-width:4}.ucText{font:700 29px Arial;fill:#000}.line{stroke:#000;stroke-width:3;fill:none}.dash{stroke:#000;stroke-width:3;stroke-dasharray:12 8;fill:none;marker-end:url(#arrow)}.label{font:600 24px Arial;fill:#000}
+    </style>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M2,2 L14,8 L2,14 Z" fill="#000"/></marker>
+  </defs>
+  <rect class="bg" width="1800" height="1200"/>
+  <text x="900" y="65" text-anchor="middle" class="title">Diagramme de cas d'utilisation</text>
+  <text x="900" y="110" text-anchor="middle" class="sub">Systeme Hotel Reservation</text>
+
+  <rect x="360" y="160" width="1080" height="900" rx="16" class="system"/>
+  <text x="900" y="215" text-anchor="middle" class="actorText">Application de reservation hotel</text>
+
+  <g transform="translate(130 300)">
+    <circle cx="70" cy="35" r="32" class="actor"/>
+    <path d="M70 67 V160 M15 105 H125 M70 160 L20 250 M70 160 L120 250" class="actor"/>
+    <text x="70" y="305" text-anchor="middle" class="actorText">Client</text>
+  </g>
+  <g transform="translate(1540 260)">
+    <circle cx="70" cy="35" r="32" class="actor"/>
+    <path d="M70 67 V160 M15 105 H125 M70 160 L20 250 M70 160 L120 250" class="actor"/>
+    <text x="70" y="305" text-anchor="middle" class="actorText">Admin</text>
+  </g>
+  <g transform="translate(1540 700)">
+    <circle cx="70" cy="35" r="32" class="actor"/>
+    <path d="M70 67 V160 M15 105 H125 M70 160 L20 250 M70 160 L120 250" class="actor"/>
+    <text x="70" y="305" text-anchor="middle" class="actorText">Personnel</text>
+  </g>
+
+  <ellipse cx="680" cy="310" rx="250" ry="75" class="uc"/><text x="680" y="320" text-anchor="middle" class="ucText">Creer un compte</text>
+  <ellipse cx="680" cy="450" rx="250" ry="75" class="uc"/><text x="680" y="460" text-anchor="middle" class="ucText">Se connecter</text>
+  <ellipse cx="680" cy="590" rx="250" ry="75" class="uc"/><text x="680" y="600" text-anchor="middle" class="ucText">Consulter chambres</text>
+  <ellipse cx="680" cy="735" rx="250" ry="82" class="uc"/><text x="680" y="725" text-anchor="middle" class="ucText">Demander une</text><text x="680" y="762" text-anchor="middle" class="ucText">reservation</text>
+  <ellipse cx="680" cy="890" rx="250" ry="75" class="uc"/><text x="680" y="900" text-anchor="middle" class="ucText">Consulter factures</text>
+
+  <ellipse cx="1120" cy="310" rx="250" ry="75" class="uc"/><text x="1120" y="320" text-anchor="middle" class="ucText">Gerer chambres</text>
+  <ellipse cx="1120" cy="450" rx="250" ry="75" class="uc"/><text x="1120" y="460" text-anchor="middle" class="ucText">Gerer clients</text>
+  <ellipse cx="1120" cy="600" rx="250" ry="85" class="uc"/><text x="1120" y="590" text-anchor="middle" class="ucText">Gerer reservations</text><text x="1120" y="628" text-anchor="middle" class="ucText">confirmer / annuler</text>
+  <ellipse cx="1120" cy="760" rx="250" ry="75" class="uc"/><text x="1120" y="770" text-anchor="middle" class="ucText">Gerer factures</text>
+  <ellipse cx="1120" cy="900" rx="250" ry="75" class="uc"/><text x="1120" y="910" text-anchor="middle" class="ucText">Gerer personnel</text>
+  <ellipse cx="900" cy="1010" rx="260" ry="65" class="uc"/><text x="900" y="1020" text-anchor="middle" class="ucText">Se deconnecter</text>
+
+  <path d="M255 370 L430 310" class="line"/><path d="M255 405 L430 450" class="line"/><path d="M255 445 L430 590" class="line"/><path d="M255 485 L430 735" class="line"/><path d="M255 530 L430 890" class="line"/>
+  <path d="M1540 360 L1370 310" class="line"/><path d="M1540 400 L1370 450" class="line"/><path d="M1540 445 L1370 600" class="line"/><path d="M1540 485 L1370 760" class="line"/><path d="M1540 530 L1370 900" class="line"/>
+  <path d="M1540 770 L1370 600" class="line"/><path d="M1540 815 L1370 760" class="line"/>
+  <path d="M680 653 V525" class="dash"/><text x="705" y="590" class="label">include</text>
+</svg>

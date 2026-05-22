@@ -1,0 +1,43 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200">
+  <defs>
+    <style>
+      .bg{fill:#fff}.title{font:700 52px Arial;fill:#000}.sub{font:400 30px Arial;fill:#000}.head{fill:#fff;stroke:#000;stroke-width:4}.headText{font:700 28px Arial;fill:#000}.small{font:600 23px Arial;fill:#000}.life{stroke:#000;stroke-width:3;stroke-dasharray:12 10}.act{fill:#fff;stroke:#000;stroke-width:3}.msg{stroke:#000;stroke-width:4;fill:none;marker-end:url(#arrow)}.ret{stroke:#000;stroke-width:3;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}.label{font:700 25px Arial;fill:#000}.note{fill:#fff;stroke:#000;stroke-width:3}.noteText{font:600 24px Arial;fill:#000}.frame{fill:none;stroke:#000;stroke-width:3}.frameTitle{fill:#fff;stroke:#000;stroke-width:3}
+    </style>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M2,2 L14,8 L2,14 Z" fill="#000"/></marker>
+  </defs>
+  <rect class="bg" width="1900" height="1200"/>
+  <text x="950" y="65" text-anchor="middle" class="title">Diagramme de sequence</text>
+  <text x="950" y="110" text-anchor="middle" class="sub">Demande et confirmation de reservation</text>
+
+  <rect x="70" y="160" width="220" height="90" rx="8" class="head"/><text x="180" y="215" text-anchor="middle" class="headText">Client</text>
+  <rect x="400" y="160" width="250" height="90" rx="8" class="head"/><text x="525" y="215" text-anchor="middle" class="headText">Navigateur</text>
+  <rect x="760" y="160" width="310" height="90" rx="8" class="head"/><text x="915" y="198" text-anchor="middle" class="headText">Application PHP</text><text x="915" y="228" text-anchor="middle" class="small">reservation.php</text>
+  <rect x="1190" y="160" width="290" height="90" rx="8" class="head"/><text x="1335" y="215" text-anchor="middle" class="headText">MySQL hotel_db</text>
+  <rect x="1600" y="160" width="260" height="90" rx="8" class="head"/><text x="1730" y="198" text-anchor="middle" class="headText">Admin</text><text x="1730" y="228" text-anchor="middle" class="small">Personnel</text>
+
+  <path d="M180 250 V1060" class="life"/><path d="M525 250 V1060" class="life"/><path d="M915 250 V1060" class="life"/><path d="M1335 250 V1060" class="life"/><path d="M1730 250 V1060" class="life"/>
+  <rect x="516" y="310" width="18" height="610" class="act"/><rect x="906" y="360" width="18" height="585" class="act"/><rect x="1326" y="420" width="18" height="430" class="act"/><rect x="1721" y="850" width="18" height="130" class="act"/>
+
+  <path d="M180 325 H516" class="msg"/><text x="348" y="305" text-anchor="middle" class="label">1. Choisir chambre</text>
+  <path d="M534 390 H906" class="msg"/><text x="720" y="370" text-anchor="middle" class="label">2. GET reservation.php?id</text>
+  <path d="M924 455 H1326" class="msg"/><text x="1125" y="435" text-anchor="middle" class="label">3. Verifier session</text>
+  <path d="M1326 515 H924" class="ret"/><text x="1125" y="500" text-anchor="middle" class="small">session valide</text>
+  <path d="M924 575 H1326" class="msg"/><text x="1125" y="555" text-anchor="middle" class="label">4. Creer client si besoin</text>
+  <path d="M906 640 H534" class="ret"/><text x="720" y="625" text-anchor="middle" class="small">Formulaire de reservation</text>
+  <path d="M180 705 H516" class="msg"/><text x="348" y="685" text-anchor="middle" class="label">5. Saisir formulaire</text>
+  <path d="M534 765 H906" class="msg"/><text x="720" y="745" text-anchor="middle" class="label">6. POST reservation</text>
+  <path d="M924 825 H1326" class="msg"/><text x="1125" y="805" text-anchor="middle" class="label">7. INSERT reservation</text>
+  <text x="1125" y="835" text-anchor="middle" class="small">statut = En attente</text>
+  <path d="M1326 880 H924" class="ret"/><text x="1125" y="865" text-anchor="middle" class="small">OK</text>
+  <path d="M906 930 H534" class="ret"/><text x="720" y="915" text-anchor="middle" class="small">Message en attente</text>
+
+  <rect x="1510" y="830" width="360" height="190" rx="8" class="frame"/>
+  <rect x="1510" y="830" width="90" height="45" class="frameTitle"/><text x="1555" y="862" text-anchor="middle" class="label">alt</text>
+  <path d="M1730 890 H1344" class="msg"/><text x="1535" y="872" text-anchor="middle" class="label">8. Voir reservations</text>
+  <path d="M1730 950 H1344" class="msg"/><text x="1535" y="932" text-anchor="middle" class="label">9. Confirmer / annuler</text>
+  <path d="M1344 1000 H1730" class="ret"/><text x="1535" y="985" text-anchor="middle" class="small">Statut mis a jour</text>
+
+  <rect x="260" y="1000" width="650" height="90" rx="8" class="note"/>
+  <text x="585" y="1035" text-anchor="middle" class="noteText">Si le client n'est pas connecte :</text>
+  <text x="585" y="1070" text-anchor="middle" class="noteText">redirection vers login.php</text>
+</svg>
